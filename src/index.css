@@ -1,0 +1,51 @@
+@import "@fontsource/space-grotesk/latin-400.css";
+@import "@fontsource/space-grotesk/latin-500.css";
+@import "@fontsource/space-grotesk/latin-600.css";
+@import "@fontsource/space-grotesk/latin-700.css";
+@import "@fontsource/doto/latin-800.css";
+@import "@fontsource/doto/latin-900.css";
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Space Grotesk", system-ui, sans-serif;
+  --font-pixel: "Doto", monospace;
+  --color-ink: #101213;
+  --color-lime: #e4f95a;
+}
+
+@layer base {
+  body { background: var(--color-ink); color: #f6f7f4; font-family: var(--font-sans); overflow-x: clip; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--color-lime); outline-offset: 3px; }
+  ::selection { background: var(--color-lime); color: var(--color-ink); }
+}
+
+.font-800 { font-weight: 800; }
+.font-900 { font-weight: 900; }
+.field { width: 100%; border-radius: 14px; border: 1px solid rgb(255 255 255 / .12); background: rgb(0 0 0 / .3); padding: .9rem 1rem; }
+.field:focus { border-color: var(--color-lime); outline: none; }
+
+.grain { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.shine { animation: shine 6s ease-in-out infinite; }
+@keyframes shine { 0%, 55% { left: -100%; } 90%, 100% { left: 160%; } }
+
+.marquee { animation: marquee 30s linear infinite; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+.marquee-mask { mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+
+.spot::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .4s; background: radial-gradient(360px circle at var(--x) var(--y), rgb(228 249 90 / .09), transparent 70%); }
+.spot:hover::after { opacity: 1; }
+
+.link { position: relative; }
+.link::after { content: ""; position: absolute; left: 0; bottom: -6px; height: 1px; width: 100%; background: var(--color-lime); transform: scaleX(0); transform-origin: left; transition: transform .4s; }
+.link:hover::after { transform: scaleX(1); }
+
+/* Hero card stage scales down on small screens */
+.stage { --s: .7; width: calc(440px * var(--s)); height: calc(560px * var(--s)); }
+.stage-inner { scale: var(--s); }
+@media (min-width: 640px) { .stage { --s: .9; } }
+@media (min-width: 1100px) { .stage { --s: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee, .shine { animation: none; }
+}
